@@ -1,7 +1,11 @@
-# Come Barato & Gratis — Restaurantes Ofertas +50%, promos 2x1/gratis, Surprise Boxes y más
+# Come Barato & Gratis
 
 **Website & MCP:** `https://come.cheap` (`https://come.cheap/mcp`)  
 **Authentication:** OAuth 2.1 (`auth.megawebs.com`) or personal `cbg_` Bearer token from `https://come.cheap/account`
+
+Encuentra restaurantes baratos, menús del día y ofertas en España con precios publicados y rutas a pie. Por ejemplo, «¿Dónde comemos cerca de Sol por 25 € entre dos?». La búsqueda rápida responde en el chat. Puedes pedir una guía web o PDF para compartir.
+
+[Conectar con ChatGPT, Claude o Codex](https://come.cheap/#conectar)
 
 ## MCP Client Configuration
 
@@ -25,6 +29,6 @@
 - `comebarato_fetch_pages` — Bulk-fetch up to 10 restaurant/menu URLs with text & candidate photos
 - `comebarato_find_dish_images` — Bulk-verify or discover real non-stock dish photos
 - `comebarato_publish_guide` — Compile Markdown + verified dish photos into warm-paper HTML (`/r/<id>`), printable PDF (`/r/<id>.pdf`) & inline MCP App
-- `comebarato_find_deals` — One-call search + PDF shortcut
+- `comebarato_find_deals` — Restaurant and meal search. Set `search_only: true` for a quick comparison, or request a shareable guide and PDF
 - `comebarato_generate_pdf` — Re-render PDF for an existing guide
 - `comebarato_get_debug_logs` — Inspect tenant-scoped tool telemetry and correlation IDs

@@ -1,29 +1,16 @@
 ---
 name: come-barato-gratis
-description: "Come Barato & Gratis — Encuentra restaurantes con ofertas +50%, promos 2x1/gratis, platos baratos y Surprise Boxes (Too Good To Go) a tu alrededor en España (cheap restaurants, 50% off deals, surprise boxes, 西班牙便宜餐厅/半价优惠/惊喜盲盒), con búsqueda en lote, fotos reales verificadas, perfil dietético, historial anti-repetición y guía editorial PDF multipágina."
+description: Find cheap restaurants, menú del día, public meal deals, 2x1, and Too Good To Go leads near a city or neighborhood in Spain. Busca dónde comer barato, compara precios publicados y rutas a pie, y crea una guía web o PDF si te la piden.
 ---
 
-# Come Barato & Gratis (`https://come.cheap`)
+# Come Barato & Gratis
 
-## Optimal Agent-First Workflow
+For “¿Dónde comemos barato cerca de Sol por 25 € entre dos?” or other normal dining questions, call `comebarato_find_deals` once with `search_only: true`. Pass the location, party size, total budget in EUR, requested cuisine or offer, and language when given. The tool uses saved preferences automatically. If the user gives no area and has no saved area, ask for a city or neighborhood.
 
-1. **Load Profile & Clock (`comebarato_get_profile`)**
-   - Always call `comebarato_get_profile` first on a new conversation to get the authenticated user's saved dietary exclusions, cautions, preferred cuisines, default anchors, party size, budget, language, and current Madrid date/time.
-2. **Bulk Discovery (`comebarato_search_places`)**
-   - Call `comebarato_search_places` with 2–6 targeted queries (e.g., `["poke barato", "cantonese", "thefork -50%"]`) and `sources: ["maps", "web", "thefork", "ubereats", "justeat", "tgtg"]`.
-   - Prefer venues with `already_recommended: false` unless the user asks for favorites.
-3. **Bulk Menu & Photo Inspection (`comebarato_fetch_pages` + `comebarato_find_dish_images`)**
-   - Fetch up to 10 promising menu/TheFork/delivery URLs in parallel via `comebarato_fetch_pages` to verify real dish names and `€` prices.
-   - Resolve/verify real non-stock dish photos in parallel via `comebarato_find_dish_images` (pass `candidate_urls` from `fetch_pages` or let it search real dish photos).
-4. **Curate & Publish (`comebarato_publish_guide`)**
-   - Write an engaging, concise, well-organized Markdown guide in the user's language (preserving original *Spanish dish names* in italics/parentheses for easy ordering), including:
-     - Summary comparison table (`Option | Recommended Order | Party Total`)
-     - Per-venue sections (`### 1. Venue Name · Cuisine`) with dietary verdicts (`优先/Prefer`, `适量/Moderate`, `避开/Avoid`, `待核实/Verify`), walking navigation links, and verified dish prices
-     - On-route Too Good To Go Surprise Boxes without detours
-   - Pass `markdown`, `dish_images` (matched to headings), and `venues_to_log` into `comebarato_publish_guide`.
-   - Return the permanent clickable `short_url` (`https://come.cheap/r/<id>`) and `pdf_url` (`https://come.cheap/r/<id>.pdf`) — the MCP App also renders the warm-paper guide inline!
+Return the strongest matches with the published price for the group, the source, and the walking link when available. Keep the original dish names. If the user asks for a menú del día, prioritize published set lunches and label generic restaurant suggestions as alternatives. Describe prices, discounts, dietary ingredients, and Too Good To Go pickup availability according to the evidence.
 
-## Shortcut & Diagnostics
-- For a fast 1-call search without custom editorial curation, use `comebarato_find_deals`.
-- Use `comebarato_save_profile` (or `preset: "no_red_meat"`) when updating preferences, `comebarato_log_feedback` to record loved/visited/disliked venues, and `comebarato_get_debug_logs` if a tool fails.
-- Never invent prices, fake discounts, or live Too Good To Go stock.
+## When to use other tools
+
+- Use `comebarato_search_places` and `comebarato_fetch_pages` for a comparison that needs several targeted searches or more source detail.
+- For a requested shareable guide use `comebarato_find_deals` with `search_only: false` and set `generate_pdf` as requested. For a custom guide, verify venue details and optional dish photos with `comebarato_find_dish_images`, then use `comebarato_publish_guide`. Return the web link and PDF if generated.
+- Use `comebarato_get_profile` to show saved preferences, `comebarato_save_profile` to update them when requested, and `comebarato_log_feedback` to record venue feedback.

@@ -1,6 +1,12 @@
 {
   "positive": [
     {
+      "description": "Get a quick price and restaurant comparison in chat.",
+      "prompt": "¿Dónde comer barato cerca de Sol, Madrid, por 25 € entre dos?",
+      "tools_triggered": "comebarato_find_deals",
+      "expected_behavior": "Call comebarato_find_deals with location Sol, Madrid, party_size 2, budget_eur 25 and search_only true. Return published prices and walking links when available. Show unconfirmed alternatives separately. Return no public guide or PDF link."
+    },
+    {
       "name": "Direct neighborhood dinner search with budget & dietary profile",
       "prompt": "Find the cheapest dietary-safe dishes for 2 under €25 near Puerta del Sol, Madrid tonight with a visual PDF guide."
     },

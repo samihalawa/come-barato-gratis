@@ -1,7 +1,7 @@
 {
   "author": {
     "email": "sami@samihalawa.com",
-    "name": "Sami Halawa"
+    "name": "Agents AI Ltd."
   },
   "description": "Find affordable restaurants and deals in Spain, or make varied weekly meal plans with sourced nearby grocery prices and printable guides.",
   "homepage": "https://come.cheap",
@@ -18,7 +18,7 @@
       "Prepara un menú económico para hoy con ingredientes y precios de tienda comprobables.",
       "Busca restaurantes baratos con platos y precios publicados en Usera."
     ],
-    "developerName": "Sami Halawa",
+    "developerName": "Agents AI Ltd.",
     "displayName": "Come Barato & Gratis",
     "logo": "./assets/logo.png",
     "longDescription": "Find affordable restaurants and deals in Spain, or make varied weekly meal plans with sourced nearby grocery prices and printable guides. Choose a daily plan, weekly menu, grocery list, or restaurant report. Plans use each signed-in user’s saved preferences and recent history, favor low-cost options, and verify current product prices against source pages when available. A PDF link is private to the account that created it.",
@@ -49,7 +49,7 @@
   "name": "come-barato-gratis",
   "repository": "https://github.com/samihalawa/come-barato-gratis",
   "skills": "./skills",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -65,7 +65,7 @@
           "Prepara un menú económico para hoy con precios de compra verificados.",
           "Busca restaurantes baratos con platos y precios de su carta publicados en Usera."
         ],
-        "developerName": "Sami Halawa",
+        "developerName": "Agents AI Ltd.",
         "displayName": "Come Barato & Gratis",
         "logo": "./assets/logo.png",
         "longDescription": "Find affordable restaurants and deals in Spain, or make varied weekly meal plans with nearby shopping options and printable guides. Choose a daily plan, weekly menu, grocery list, or restaurant report. Plans use each signed-in user’s saved preferences and recent history, favor low-cost options, and verify product and package prices from current official retailer pages when prices are requested. Incomplete requested price coverage is not published. A PDF link is private to the account that created it.",

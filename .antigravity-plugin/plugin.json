@@ -1,11 +1,11 @@
 {
   "name": "come-barato-gratis",
   "displayName": "Come Barato & Gratis",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Find affordable restaurants and deals in Spain, or make varied weekly meal plans with sourced nearby grocery prices and printable guides.",
   "logo": "assets/icon.png",
   "author": {
-    "name": "Sami Halawa",
+    "name": "Agents AI Ltd.",
     "url": "https://come.cheap"
   },
   "homepage": "https://come.cheap",

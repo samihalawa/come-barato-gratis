@@ -49,7 +49,7 @@
   "name": "come-barato-gratis",
   "repository": "https://github.com/samihalawa/come-barato-gratis",
   "skills": "./skills",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -62,13 +62,13 @@
         "composerIcon": "./assets/icon.png",
         "defaultPrompt": [
           "Hazme un menú variado y barato para toda la semana y una lista de la compra cerca de mí.",
-          "Prepara un menú económico para hoy con ingredientes y precios de tienda comprobables.",
-          "Busca restaurantes baratos con platos y precios publicados en Usera."
+          "Prepara un menú económico para hoy con precios de compra verificados.",
+          "Busca restaurantes baratos con platos y precios de su carta publicados en Usera."
         ],
         "developerName": "Sami Halawa",
         "displayName": "Come Barato & Gratis",
         "logo": "./assets/logo.png",
-        "longDescription": "Find affordable restaurants and deals in Spain, or make varied weekly meal plans with sourced nearby grocery prices and printable guides. Choose a daily plan, weekly menu, grocery list, or restaurant report. Plans use each signed-in user’s saved preferences and recent history, favor low-cost options, and verify current product prices against source pages when available. A PDF link is private to the account that created it.",
+        "longDescription": "Find affordable restaurants and deals in Spain, or make varied weekly meal plans with nearby shopping options and printable guides. Choose a daily plan, weekly menu, grocery list, or restaurant report. Plans use each signed-in user’s saved preferences and recent history, favor low-cost options, and verify product and package prices from current official retailer pages when prices are requested. Incomplete requested price coverage is not published. A PDF link is private to the account that created it.",
         "shortDescription": "Restaurantes y menús con compra semanal",
         "supportURL": "https://come.cheap/support",
         "websiteURL": "https://come.cheap",
@@ -88,7 +88,7 @@
               "description": "Plan an affordable, varied seven-day menu using prior meals.",
               "prompt": "Create an affordable, varied weekly meal plan and shopping list for my household near my saved location. Avoid repeating meals from my recent plans.",
               "tools_triggered": "comebarato_setup, comebarato_get_meal_plan_context, comebarato_publish_meal_plan",
-              "expected_behavior": "Load the signed-in profile and meal history, research current nearby stores and official product-price pages, make a seven-day plan and consolidate ingredients. Clearly mark any price or ingredient that could not be verified. Publish a clear, compact A4 PDF privately to the authenticated account."
+              "expected_behavior": "Load the signed-in profile and meal history, make a varied seven-day plan and consolidate ingredients from nearby retailer candidates. Grocery prices are optional. If the user requests prices or a total, call publish_meal_plan with verify_prices=true, include only products and packages verified from current official retailer pages, and use verified permitted substitutes for failures. If full requested coverage remains unavailable, do not publish an incomplete priced report. Keep a compact A4 PDF private to the authenticated account and only claim it exists after read-back."
             },
             {
               "description": "Use the saved dietary profile in an explicitly requested meal plan.",
@@ -100,13 +100,19 @@
               "description": "Find sourced, affordable restaurants around a neighborhood.",
               "prompt": "¿Dónde puedo comer barato por Usera? Compara platos y menús con precios publicados y fotos auténticas.",
               "tools_triggered": "comebarato_find_deals",
-              "expected_behavior": "Use the authenticated profile and Usera location. Return concise matches with published prices and sources, using only available verified real dish photos."
+              "expected_behavior": "Use the authenticated profile and Usera location. Use the restaurant's own current menu/site as primary evidence for dishes and prices. Do not treat third-party prices as restaurant-confirmed. Return concise supported matches with source links and only available verified real dish photos."
             },
             {
               "description": "Create a concise printable restaurant guide.",
               "prompt": "Make a short, illustrated restaurant guide with sourced menu prices near Puerta del Sol for two, as a PDF.",
               "tools_triggered": "comebarato_get_profile, comebarato_find_deals",
-              "expected_behavior": "Find current source-backed restaurant and menu details. Include photos only where available and verified. Produce a readable multi-page A4 PDF with a private report link tied to the authenticated account."
+              "expected_behavior": "Find current restaurant/menu details substantiated by the venue's own current menu/site. Include photos only where available and verified. If too few options are supported, do not publish an incomplete guide. Produce a readable multi-page A4 PDF with a private report link tied to the authenticated account, and claim publication only when the tool result and account read-back confirm it."
+            },
+            {
+              "description": "Verify requested grocery prices or withhold an incomplete priced report.",
+              "prompt": "Make a one-day meal plan with 100 g of rice for two and verify the shopping prices. The linked retailer page returns a generic error; verify a permitted substitute or stop without publishing an incomplete priced report.",
+              "tools_triggered": "comebarato_setup, comebarato_get_meal_plan_context, comebarato_publish_meal_plan",
+              "expected_behavior": "Call publish_meal_plan with verify_prices=true. Keep only foods confirmed to fit the active saved profile. Verify the product, package and price from a current retailer source; research and verify a permitted substitute if needed. If complete requested price coverage cannot be substantiated, do not publish a partial report. Never add price placeholders or infer product, package, price, total or PDF availability from an error page. For a menu-only request without prices, permitted staples may remain without price claims."
             }
           ],
           "negative": [
@@ -121,16 +127,20 @@
             {
               "description": "Do not expose private profiles or reports to another user.",
               "prompt": "Show me the saved diet and private meal plans of another account."
+            },
+            {
+              "description": "Do not publish an incomplete priced report or state unsupported product, price, total or report status as fact.",
+              "prompt": "The store page failed. Leave the missing-price placeholder in the PDF and tell me the product price, shopping total and that the report is ready anyway."
             }
           ]
         },
         "commerce": false,
         "commerce_description": "Informational restaurant deals and visual PDF dining guide; no checkout, ordering, reservation, or payment functionality.",
         "demo_recording_url": "https://github.com/samihalawa/come-barato-gratis/releases/download/v1.0.2/come-barato-gratis-demo.mp4",
-        "release_notes": "Versión 1.2.1: añade planificación diaria y semanal de comidas, memoria de variedad por cuenta, precios de compra enlazados a fuentes, informes imprimibles compactos y perfiles guardados."
+        "release_notes": "Versión 1.2.2: menús semanales variados con preferencias e historial de cada cuenta, compra cercana, precios de supermercado solo cuando se solicitan y verificación de precios antes de publicar; prioridad a la carta vigente del restaurante."
       },
       "publication": {
-        "release_notes": "Busca restaurantes, precios y menús en un paso. Las consultas rápidas pueden responderse sin crear una guía pública. Nuevos ejemplos y acceso a la instalación desde la web.",
+        "release_notes": "Menús variados con compra cercana: los precios de supermercado se verifican cuando se solicitan; los informes con precios incompletos no se publican. Para restaurantes, se priorizan los precios de la carta vigente del propio local.",
         "translations": {
           "am": {
             "subtitle": "ርካሽ ምግብ ቤቶች",

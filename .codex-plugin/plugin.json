@@ -49,7 +49,7 @@
   "name": "come-barato-gratis",
   "repository": "https://github.com/samihalawa/come-barato-gratis",
   "skills": "./skills",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -127,7 +127,7 @@
         "commerce": false,
         "commerce_description": "Informational restaurant deals and visual PDF dining guide; no checkout, ordering, reservation, or payment functionality.",
         "demo_recording_url": "https://github.com/samihalawa/come-barato-gratis/releases/download/v1.0.2/come-barato-gratis-demo.mp4",
-        "release_notes": "Versión 1.2.0: añade planificación diaria y semanal de comidas, memoria de variedad por cuenta, precios de compra enlazados a fuentes, informes imprimibles compactos y perfiles guardados."
+        "release_notes": "Versión 1.2.1: añade planificación diaria y semanal de comidas, memoria de variedad por cuenta, precios de compra enlazados a fuentes, informes imprimibles compactos y perfiles guardados."
       },
       "publication": {
         "release_notes": "Busca restaurantes, precios y menús en un paso. Las consultas rápidas pueden responderse sin crear una guía pública. Nuevos ejemplos y acceso a la instalación desde la web.",

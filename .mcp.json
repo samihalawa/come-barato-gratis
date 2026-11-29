@@ -1,6 +1,7 @@
 {
   "mcpServers": {
     "come-barato-gratis": {
+      "type": "http",
       "url": "https://come.cheap/mcp"
     }
   }

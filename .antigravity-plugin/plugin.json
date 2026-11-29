@@ -1,10 +1,18 @@
 {
   "name": "come-barato-gratis",
-  "version": "1.1.1",
-  "description": "Encuentra restaurantes baratos y menús del día cerca de ti en España. Compara precios publicados, ofertas y rutas a pie.",
+  "displayName": "Come Barato & Gratis",
+  "version": "1.2.0",
+  "description": "Find affordable restaurants and deals in Spain, or make varied weekly meal plans with sourced nearby grocery prices and printable guides.",
+  "logo": "assets/icon.png",
   "author": {
     "name": "Sami Halawa",
-    "email": "sami@samihalawa.com"
+    "url": "https://come.cheap"
   },
-  "mcpServers": "./mcp.json"
+  "homepage": "https://come.cheap",
+  "repository": "https://github.com/samihalawa/2026-MASTER-Marketplace-Plugins-Connectors-etc",
+  "suggestedPrompts": [
+    "¿Dónde comemos barato hoy cerca de Puerta del Sol por 25 € entre dos?",
+    "Find the cheapest two-person dinner options near my saved neighborhood with published menu prices",
+    "Generate a printable dining guide PDF with verified dish photos using my saved dietary preferences"
+  ]
 }

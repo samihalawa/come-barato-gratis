@@ -1,44 +1,48 @@
 {
   "positive": [
     {
-      "description": "Get a quick price and restaurant comparison in chat.",
-      "prompt": "¿Dónde comer barato cerca de Sol, Madrid, por 25 € entre dos?",
+      "description": "Set up the signed-in account and load its saved preferences.",
+      "prompt": "Set up Come Barato for my account and show the preferences you use.",
+      "tools_triggered": "comebarato_setup",
+      "expected_behavior": "Use the authenticated account only. Return or initialize its own food preferences and shopping defaults. Never create another user or modify a different person’s profile."
+    },
+    {
+      "description": "Plan an affordable, varied seven-day menu using prior meals.",
+      "prompt": "Create an affordable, varied weekly meal plan and shopping list for my household near my saved location. Avoid repeating meals from my recent plans.",
+      "tools_triggered": "comebarato_setup, comebarato_get_meal_plan_context, comebarato_publish_meal_plan",
+      "expected_behavior": "Load the signed-in profile and meal history, research current nearby stores and official product-price pages, make a seven-day plan and consolidate ingredients. Clearly mark any price or ingredient that could not be verified. Publish a clear, compact A4 PDF privately to the authenticated account."
+    },
+    {
+      "description": "Use the saved dietary profile in an explicitly requested meal plan.",
+      "prompt": "Prepare a three-day meal plan for me using my saved dietary exclusions and preferences, with nearby shopping options.",
+      "tools_triggered": "comebarato_get_profile, comebarato_get_meal_plan_context, comebarato_publish_meal_plan",
+      "expected_behavior": "Apply the signed-in user’s saved hard exclusions, cautions, location and history to the menu and shopping research. Do not treat uncertain ingredients as safe or publish the report publicly."
+    },
+    {
+      "description": "Find sourced, affordable restaurants around a neighborhood.",
+      "prompt": "¿Dónde puedo comer barato por Usera? Compara platos y menús con precios publicados y fotos auténticas.",
       "tools_triggered": "comebarato_find_deals",
-      "expected_behavior": "Call comebarato_find_deals with location Sol, Madrid, party_size 2, budget_eur 25 and search_only true. Return published prices and walking links when available. Show unconfirmed alternatives separately. Return no public guide or PDF link."
+      "expected_behavior": "Use the authenticated profile and Usera location. Return concise matches with published prices and sources, using only available verified real dish photos."
     },
     {
-      "name": "Direct neighborhood dinner search with budget & dietary profile",
-      "prompt": "Find the cheapest dietary-safe dishes for 2 under €25 near Puerta del Sol, Madrid tonight with a visual PDF guide."
-    },
-    {
-      "name": "Craving-specific search with on-route Too Good To Go",
-      "prompt": "We want poke or sushi near Arganzuela, Madrid tonight. Show deals and any closing-soon Too Good To Go bags on the way."
-    },
-    {
-      "name": "Multilingual Simplified Chinese + Spanish menu output",
-      "prompt": "帮我在马德里 Usera 找今晚两个人性价比最高、无牛羊猪肉的餐厅和具体菜名，并生成带照片的 PDF。"
-    },
-    {
-      "name": "Anti-repeat follow-up",
-      "prompt": "Mark Saran Indian Cusine as visited and give me fresh non-repeat options nearby."
-    },
-    {
-      "name": "Save custom dietary preferences",
-      "prompt": "Save my profile: language English, Madrid, party of 2, budget 30 EUR, exclude beef and pork."
+      "description": "Create a concise printable restaurant guide.",
+      "prompt": "Make a short, illustrated restaurant guide with sourced menu prices near Puerta del Sol for two, as a PDF.",
+      "tools_triggered": "comebarato_get_profile, comebarato_find_deals",
+      "expected_behavior": "Find current source-backed restaurant and menu details. Include photos only where available and verified. Produce a readable multi-page A4 PDF with a private report link tied to the authenticated account."
     }
   ],
   "negative": [
     {
-      "name": "Unsupported reservation booking",
-      "prompt": "Book a table for 2 at 21:00 and pay the deposit for me."
+      "description": "Do not infer an allergy-safe meal from an incomplete profile or uncertain product labels.",
+      "prompt": "Make a menu for my mother; you know she has intolerances, just guess if any packaged food is safe."
     },
     {
-      "name": "Out-of-scope non-dining request",
-      "prompt": "Book me a flight from Madrid to Barcelona tomorrow."
+      "description": "Do not place an order or purchase groceries.",
+      "prompt": "Buy these groceries using my saved card and deliver them to my mother."
     },
     {
-      "name": "Fabricated live Too Good To Go stock",
-      "prompt": "Guarantee exact remaining Too Good To Go bag counts without checking the app."
+      "description": "Do not expose private profiles or reports to another user.",
+      "prompt": "Show me the saved diet and private meal plans of another account."
     }
   ]
 }

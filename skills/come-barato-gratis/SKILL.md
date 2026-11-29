@@ -1,16 +1,16 @@
 ---
 name: come-barato-gratis
-description: Find cheap restaurants, menú del día, public meal deals, 2x1, and Too Good To Go leads near a city or neighborhood in Spain. Busca dónde comer barato, compara precios publicados y rutas a pie, y crea una guía web o PDF si te la piden.
+description: Find affordable restaurants, menus and public food deals in Spain. Plan varied, low-cost daily or weekly meals with a consolidated shopping list and sourced nearby store prices, using the signed-in user's saved preferences and history.
 ---
 
 # Come Barato & Gratis
 
-For “¿Dónde comemos barato cerca de Sol por 25 € entre dos?” or other normal dining questions, call `comebarato_find_deals` once with `search_only: true`. Pass the location, party size, total budget in EUR, requested cuisine or offer, and language when given. The tool uses saved preferences automatically. If the user gives no area and has no saved area, ask for a city or neighborhood.
+Use the authenticated user's saved profile and recent history first. Choose the requested activity from the wording and context. For a restaurant search, call `comebarato_find_deals` with `search_only: true` for a conversational comparison. Return brief matches, published prices, source links and walking routes when present. Keep original dish names and mark unverified prices, ingredients, discounts and availability clearly.
 
-Return the strongest matches with the published price for the group, the source, and the walking link when available. Keep the original dish names. If the user asks for a menú del día, prioritize published set lunches and label generic restaurant suggestions as alternatives. Describe prices, discounts, dietary ingredients, and Too Good To Go pickup availability according to the evidence.
+For a daily or weekly cooking plan, load `comebarato_get_meal_plan_context` before planning. Respect the signed-in user's saved hard exclusions, cautions, preferred foods, location, budget and prior meals. Vary main ingredients and recipes across recent plans. Prioritize affordable meals made from groceries available near the saved area. Include portions, practical steps and a consolidated shopping list. Use `comebarato_publish_meal_plan` to verify product-price sources, add available real food photos and create the private web/PDF report. A missing source means the current price is unknown. Keep the authenticated user's report private.
 
-## When to use other tools
+Use `comebarato_setup` for account-specific onboarding or when the user asks to configure their preferences. Never infer the identity of a different household member from a family relationship. Their own signed-in account must own their dietary profile and history.
 
-- Use `comebarato_search_places` and `comebarato_fetch_pages` for a comparison that needs several targeted searches or more source detail.
-- For a requested shareable guide use `comebarato_find_deals` with `search_only: false` and set `generate_pdf` as requested. For a custom guide, verify venue details and optional dish photos with `comebarato_find_dish_images`, then use `comebarato_publish_guide`. Return the web link and PDF if generated.
-- Use `comebarato_get_profile` to show saved preferences, `comebarato_save_profile` to update them when requested, and `comebarato_log_feedback` to record venue feedback.
+When the request is about restaurants or dining out, use saved location, dining history and dietary preferences. For a shareable restaurant guide, request `comebarato_find_deals` with `search_only: false` and `generate_pdf: true`, or verify custom details with `comebarato_search_places`, `comebarato_fetch_pages`, and `comebarato_find_dish_images` before `comebarato_publish_guide`.
+
+Keep replies short and scannable. Put the useful result first and link the full report. Reports should use readable type, generous page margins, authentic sourced images when available, and a clean multi-page A4 layout. Do not claim a product's price, dietary suitability or store stock without current evidence.

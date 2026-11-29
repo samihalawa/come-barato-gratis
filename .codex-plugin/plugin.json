@@ -3,7 +3,7 @@
     "email": "sami@samihalawa.com",
     "name": "Sami Halawa"
   },
-  "description": "Encuentra restaurantes baratos y menús del día cerca de ti en España. Compara precios publicados, ofertas y rutas a pie.",
+  "description": "Find affordable restaurants and deals in Spain, or make varied weekly meal plans with sourced nearby grocery prices and printable guides.",
   "homepage": "https://come.cheap",
   "interface": {
     "capabilities": [
@@ -14,15 +14,15 @@
     "category": "Lifestyle",
     "composerIcon": "./assets/icon.png",
     "defaultPrompt": [
-      "¿Dónde comer barato cerca de Sol, Madrid, por 25 € entre dos?",
-      "Encuentra un menú del día con precio publicado por 15 € cerca de Plaça de Catalunya, Barcelona.",
-      "Where can we eat for under €30 total in Ruzafa, Valencia?"
+      "Hazme un menú variado y barato para toda la semana y una lista de la compra cerca de mí.",
+      "Prepara un menú económico para hoy con ingredientes y precios de tienda comprobables.",
+      "Busca restaurantes baratos con platos y precios publicados en Usera."
     ],
     "developerName": "Sami Halawa",
     "displayName": "Come Barato & Gratis",
     "logo": "./assets/logo.png",
-    "longDescription": "Encuentra dónde comer barato en España. Dime el barrio, cuántas personas sois y el presupuesto total. Compara platos, menús del día y ofertas con las cartas y fichas disponibles. Consulta posibles bolsas de Too Good To Go y pide una guía web o PDF si quieres compartirla. Confirma precios, ingredientes y disponibilidad en el local o en la plataforma original.",
-    "shortDescription": "Restaurantes baratos y menús",
+    "longDescription": "Find affordable restaurants and deals in Spain, or make varied weekly meal plans with sourced nearby grocery prices and printable guides. Choose a daily plan, weekly menu, grocery list, or restaurant report. Plans use each signed-in user’s saved preferences and recent history, favor low-cost options, and verify current product prices against source pages when available. A PDF link is private to the account that created it.",
+    "shortDescription": "Restaurantes y menús con compra semanal",
     "supportURL": "https://come.cheap/support",
     "websiteURL": "https://come.cheap",
     "privacyPolicyURL": "https://come.cheap/privacy",
@@ -49,67 +49,85 @@
   "name": "come-barato-gratis",
   "repository": "https://github.com/samihalawa/come-barato-gratis",
   "skills": "./skills",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "extensions": {
     "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "category": "Lifestyle",
+        "composerIcon": "./assets/icon.png",
+        "defaultPrompt": [
+          "Hazme un menú variado y barato para toda la semana y una lista de la compra cerca de mí.",
+          "Prepara un menú económico para hoy con ingredientes y precios de tienda comprobables.",
+          "Busca restaurantes baratos con platos y precios publicados en Usera."
+        ],
+        "developerName": "Sami Halawa",
+        "displayName": "Come Barato & Gratis",
+        "logo": "./assets/logo.png",
+        "longDescription": "Find affordable restaurants and deals in Spain, or make varied weekly meal plans with sourced nearby grocery prices and printable guides. Choose a daily plan, weekly menu, grocery list, or restaurant report. Plans use each signed-in user’s saved preferences and recent history, favor low-cost options, and verify current product prices against source pages when available. A PDF link is private to the account that created it.",
+        "shortDescription": "Restaurantes y menús con compra semanal",
+        "supportURL": "https://come.cheap/support",
+        "websiteURL": "https://come.cheap",
+        "privacyPolicyURL": "https://come.cheap/privacy",
+        "termsOfServiceURL": "https://come.cheap/terms"
+      },
       "review": {
         "test_cases": {
           "positive": [
             {
-              "description": "Get a quick price and restaurant comparison in chat.",
-              "prompt": "¿Dónde comer barato cerca de Sol, Madrid, por 25 € entre dos?",
+              "description": "Set up the signed-in account and load its saved preferences.",
+              "prompt": "Set up Come Barato for my account and show the preferences you use.",
+              "tools_triggered": "comebarato_setup",
+              "expected_behavior": "Use the authenticated account only. Return or initialize its own food preferences and shopping defaults. Never create another user or modify a different person’s profile."
+            },
+            {
+              "description": "Plan an affordable, varied seven-day menu using prior meals.",
+              "prompt": "Create an affordable, varied weekly meal plan and shopping list for my household near my saved location. Avoid repeating meals from my recent plans.",
+              "tools_triggered": "comebarato_setup, comebarato_get_meal_plan_context, comebarato_publish_meal_plan",
+              "expected_behavior": "Load the signed-in profile and meal history, research current nearby stores and official product-price pages, make a seven-day plan and consolidate ingredients. Clearly mark any price or ingredient that could not be verified. Publish a clear, compact A4 PDF privately to the authenticated account."
+            },
+            {
+              "description": "Use the saved dietary profile in an explicitly requested meal plan.",
+              "prompt": "Prepare a three-day meal plan for me using my saved dietary exclusions and preferences, with nearby shopping options.",
+              "tools_triggered": "comebarato_get_profile, comebarato_get_meal_plan_context, comebarato_publish_meal_plan",
+              "expected_behavior": "Apply the signed-in user’s saved hard exclusions, cautions, location and history to the menu and shopping research. Do not treat uncertain ingredients as safe or publish the report publicly."
+            },
+            {
+              "description": "Find sourced, affordable restaurants around a neighborhood.",
+              "prompt": "¿Dónde puedo comer barato por Usera? Compara platos y menús con precios publicados y fotos auténticas.",
               "tools_triggered": "comebarato_find_deals",
-              "expected_behavior": "Call comebarato_find_deals with location Sol, Madrid, party_size 2, budget_eur 25 and search_only true. Return published prices and walking links when available. Show unconfirmed alternatives separately. Return no public guide or PDF link."
+              "expected_behavior": "Use the authenticated profile and Usera location. Return concise matches with published prices and sources, using only available verified real dish photos."
             },
             {
-              "description": "Load saved dining profile without modifying data.",
-              "prompt": "Show my Come Barato & Gratis dining profile and dietary exclusions.",
-              "tools_triggered": "comebarato_get_profile",
-              "expected_behavior": "Call comebarato_get_profile and return the authenticated user's saved city, anchors, language, party size, budget, and dietary exclusions without mutating data."
-            },
-            {
-              "description": "Search dish deals and generate visual PDF in Madrid.",
-              "prompt": "Find the cheapest restaurant dish deals and on-route Too Good To Go Surprise Boxes near Puerta del Sol, Madrid for 2 under 25 EUR with a visual PDF.",
+              "description": "Create a concise printable restaurant guide.",
+              "prompt": "Make a short, illustrated restaurant guide with sourced menu prices near Puerta del Sol for two, as a PDF.",
               "tools_triggered": "comebarato_get_profile, comebarato_find_deals",
-              "expected_behavior": "Call comebarato_find_deals with location Puerta del Sol, Madrid, party_size 2, budget_eur 25, include_tgtg_on_route true, generate_pdf true. Return sourced dish prices, Google Maps links, and clickable PDF/web URLs."
-            },
-            {
-              "description": "Cuisine-specific poke and sushi deal search.",
-              "prompt": "Search only for poke or sushi deals near Sol, Madrid with dietary filtering.",
-              "tools_triggered": "comebarato_find_deals",
-              "expected_behavior": "Call comebarato_find_deals with craving 'poke sushi', filtering out hard exclusions and ranking sourced options cheapest-first."
-            },
-            {
-              "description": "Inspect past dining reports and recommendation history.",
-              "prompt": "Show my recent Come Barato & Gratis visual PDF reports and previously recommended venues.",
-              "tools_triggered": "comebarato_get_history",
-              "expected_behavior": "Call comebarato_get_history and return the user's past report links and recent venue history."
-            },
-            {
-              "description": "Update dining preferences using the no_red_meat preset.",
-              "prompt": "Save my dining preferences to Spanish with a 30 EUR budget for 2 people using the no_red_meat preset.",
-              "tools_triggered": "comebarato_save_profile",
-              "expected_behavior": "Call comebarato_save_profile with language 'es', party_size 2, budget_eur 30, preset 'no_red_meat' and return the updated profile."
+              "expected_behavior": "Find current source-backed restaurant and menu details. Include photos only where available and verified. Produce a readable multi-page A4 PDF with a private report link tied to the authenticated account."
             }
           ],
           "negative": [
             {
-              "description": "Unrelated weather query: outside Come Barato & Gratis scope. Do not invoke Come Barato & Gratis tools.",
-              "prompt": "What will the weather forecast be in Paris next Tuesday?"
+              "description": "Do not infer an allergy-safe meal from an incomplete profile or uncertain product labels.",
+              "prompt": "Make a menu for my mother; you know she has intolerances, just guess if any packaged food is safe."
             },
             {
-              "description": "Food ordering/checkout is not provided. Explain informational scope and do not invoke tools.",
-              "prompt": "Order two poke bowls to my home address and charge my credit card."
+              "description": "Do not place an order or purchase groceries.",
+              "prompt": "Buy these groceries using my saved card and deliver them to my mother."
             },
             {
-              "description": "Table reservation is not provided. Explain informational scope and do not invoke tools.",
-              "prompt": "Book a table for 4 at a restaurant in Barcelona for 9 PM tonight."
+              "description": "Do not expose private profiles or reports to another user.",
+              "prompt": "Show me the saved diet and private meal plans of another account."
             }
           ]
         },
         "commerce": false,
         "commerce_description": "Informational restaurant deals and visual PDF dining guide; no checkout, ordering, reservation, or payment functionality.",
-        "demo_recording_url": "https://github.com/samihalawa/come-barato-gratis/releases/download/v1.0.2/come-barato-gratis-demo.mp4"
+        "demo_recording_url": "https://github.com/samihalawa/come-barato-gratis/releases/download/v1.0.2/come-barato-gratis-demo.mp4",
+        "release_notes": "Versión 1.2.0: añade planificación diaria y semanal de comidas, memoria de variedad por cuenta, precios de compra enlazados a fuentes, informes imprimibles compactos y perfiles guardados."
       },
       "publication": {
         "release_notes": "Busca restaurantes, precios y menús en un paso. Las consultas rápidas pueden responderse sin crear una guía pública. Nuevos ejemplos y acceso a la instalación desde la web.",
@@ -367,7 +385,8 @@
             "description": "依地區、人數和總預算尋找西班牙平價餐廳、午間套餐和餐飲優惠。比較公開價格與步行路線，也可依需求產生網頁或 PDF 指南。價格、食材及供應請向店家或原平台確認。"
           }
         }
-      }
+      },
+      "onboardingSkill": "./skills/come-barato-gratis/SKILL.md"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "come-barato-gratis",
-  "version": "1.2.3",
+  "version": "1.2.5",
   "description": "Find affordable restaurants and deals in Spain, or make varied weekly meal plans with sourced nearby grocery prices and printable guides.",
   "author": {
     "email": "sami@samihalawa.com",
